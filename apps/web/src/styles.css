@@ -1,0 +1,309 @@
+/* === GLOBAL RESET === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f9fb;
+    color: #222;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* === UTILITY CLASSES === */
+.mt {
+    margin-top: 20px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+}
+
+.row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gap {
+    gap: 8px;
+}
+
+.grow {
+    flex: 1;
+}
+
+.muted {
+    opacity: .7;
+}
+
+.right {
+    text-align: right;
+}
+
+/* === PAGE WRAPPER === */
+.main-wrap {
+    padding: 20px;
+    max-width: 1080px;
+    margin: auto;
+}
+
+/* === NAVBAR (Option B — Modern SaaS) === */
+.primary-nav {
+    background: #007bff;
+    padding: 14px 20px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.primary-nav .logo {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.primary-nav a {
+    color: #fff;
+    opacity: .85;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.primary-nav a.nav-active {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.primary-nav button.ghost {
+    border-color: rgba(255, 255, 255, .5);
+    color: #fff;
+}
+
+/* === CARDS === */
+.card {
+    background: #fff;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* === TABLES === */
+.table-wrap {
+    overflow: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* === BADGES & PILLS === */
+.badge-income {
+    color: #1e7e34;
+}
+
+.badge-expense {
+    color: #c82333;
+}
+
+.pill {
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 12px;
+}
+
+.pill.income {
+    background: #e6f7ed;
+    color: #1e7e34;
+}
+
+.pill.expense {
+    background: #fdecea;
+    color: #c82333;
+}
+
+.badge {
+    background: #f1f3f5;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+/* === FORMS === */
+.tx-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input,
+select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    min-width: 150px;
+    font-size: 14px;
+}
+
+/* === BUTTONS === */
+button {
+    padding: 10px 14px;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    color: #fff;
+    font-size: 14px;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+button.ghost {
+    background: transparent;
+    border: 1px solid #ddd;
+    color: #444;
+}
+
+button.danger {
+    background: #d9534f;
+    color: #fff;
+}
+
+/* === AUTH PAGES === */
+.auth-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.auth-card {
+    background: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 320px;
+}
+
+.auth-card h2 {
+    margin-bottom: 10px;
+}
+
+.auth-card a {
+    color: #007bff;
+}
+
+/* === TOASTS === */
+.toast-container {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 999;
+}
+
+.toast {
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    color: #fff;
+    font-size: 14px;
+    animation: fade-in .2s ease-out;
+}
+
+.toast-success {
+    background: #28a745;
+}
+
+.toast-error {
+    background: #dc3545;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === MODAL (for D2, style M2) === */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 998;
+}
+
+.modal {
+    background: #fff;
+    padding: 24px;
+    border-radius: 10px;
+    width: 350px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 999;
+    animation: fade-in .18s ease-out;
+}
+
+.modal h3 {
+    margin-bottom: 14px;
+}
+
+.modal .modal-actions {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal .modal-actions button.full-danger {
+    background: #c82333;
+    width: 100%;
+    padding: 12px;
+    font-weight: bold;
+}
+
+.modal .modal-actions a.cancel-link {
+    text-align: center;
+    color: #007bff;
+    font-size: 14px;
+}
+
+/* === CHART WRAPPER === */
+.chart-card canvas {
+    max-height: 260px;
+}
